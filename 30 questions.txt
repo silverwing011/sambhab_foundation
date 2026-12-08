@@ -1,0 +1,30 @@
+1. How many documents are stored in the prfs collection?
+2. Count the prfs records where status equals approved.
+3. Count the prfs records where status equals rejected.
+4. Count the prfs records where status equals po_uploaded.
+5. Count the prfs records where status equals sent_to_payments.
+6. Show up to 10 documents from prfs where status equals approved.
+7. Show up to 10 documents from prfs where status equals po_uploaded.
+8. Count the prfs records where advance_fully_reconciled equals true.
+9. How many documents are stored in the accounting_master collection?
+10. Count accounting_master records where project_id equals PMSF_0598.
+11. Show up to 10 accounting_master records where project_id equals PMSF_0598.
+12. Count accounting_master records where type equals cost_head.
+13. Count accounting_master records where type equals budget_head.
+14. Count accounting_master records where is_active equals true.
+15. Show up to 10 accounting_master records where project_id equals PMSF_0598 and type equals cost_head.
+16. How many documents are stored in the budget_plans collection?
+17. Count budget_plans records where project_id equals PMSF_0598.
+18. Show up to 10 budget_plans records where project_id equals PMSF_0598.
+19. Count budget_plans records where project_id equals PMSF_0598 and fiscal_year equals 2026-27.
+20. Show up to 10 budget_plans records where project_id equals PMSF_0598 and fiscal_year equals 2026-27.
+21. Count budget_plans records where is_active equals true.
+22. Count budget_plans records where project_id equals PMSF_0598, fiscal_year equals 2026-27, and is_active equals true.
+23. Count budget_plans records where doc_version is greater than 0.
+24. How many documents are stored in the activity_plans collection?
+25. Count activity_plans records where project_id equals PMSF_0598.
+26. Show up to 10 activity_plans records where project_id equals PMSF_0598.
+27. Count activity_plans records where is_active equals true.
+28. Count activity_plans records where is_active equals false.
+29. Show up to 10 activity_plans records where project_id equals PMSF_0598 and is_active equals true.
+30. Count activity_plans records where doc_version is greater than 0.

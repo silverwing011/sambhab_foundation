@@ -1,0 +1,296 @@
+{
+  "budget_plans": {
+    "database": "pyapp_projects",
+    "collection": "budget_plans",
+    "purpose": "Project and sub-project budgets, donor budget/cost heads, allocations, monthly plans and version history.",
+    "aliases": [
+      "budget",
+      "allocation",
+      "sanction",
+      "planned amount",
+      "monthly budget",
+      "fiscal year",
+      "donor head",
+      "cost head",
+      "latest budget",
+      "revised budget"
+    ],
+    "candidate_key_paths": [
+      "project_id",
+      "sub_project_id",
+      "fiscal_year",
+      "budget_head.donor_budget_head_id",
+      "budget_head.donor_cost_head_id"
+    ],
+    "version_paths": [
+      "doc_version",
+      "is_latest",
+      "is_active",
+      "superseded_at",
+      "superseded_by"
+    ],
+    "versioning_warning": "Multiple versions may exist for the same candidate business key. Do not deduplicate by project/year alone or trust is_latest alone. Inspect supersession links and version fields for the requested scope.",
+    "fields": {
+      "budget_head.donor_budget_head_id": {
+        "description": "Donor budget-head identifier.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "budget_head.donor_cost_head_id": {
+        "description": "Donor cost-head identifier.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 498
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "doc_version": {
+        "description": "Document version marker, if present.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "integer": 500
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "fiscal_year": {
+        "description": "Fiscal year associated with this budget record.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "is_active": {
+        "description": "Active-state flag; do not assume it means latest.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "boolean": 500
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "is_latest": {
+        "description": "Latest-version flag; not sufficient by itself to resolve history.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "boolean": 500
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "project_id": {
+        "description": "Project identifier.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "sub_project_id": {
+        "description": "Sub-project identifier, when applicable.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "superseded_at": {
+        "description": "Timestamp/marker for supersession, if present.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "datetime": 81
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "superseded_by": {
+        "description": "Reference to a successor document, if present.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 81
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      }
+    },
+    "observed_path_count": 33,
+    "sampled_documents": 500
+  },
+  "accounting_master": {
+    "database": "pyapp_projects",
+    "collection": "accounting_master",
+    "purpose": "Accounting master data and classifications associated with projects.",
+    "aliases": [
+      "accounting",
+      "ledger",
+      "account head",
+      "master data",
+      "classification",
+      "expense head",
+      "income head"
+    ],
+    "candidate_key_paths": [
+      "project_id",
+      "type",
+      "master_id"
+    ],
+    "version_paths": [],
+    "versioning_warning": "Candidate identity is project_id + type + master_id; verify duplicates before assuming uniqueness.",
+    "fields": {
+      "master_id": {
+        "description": "Identifier for a specific accounting master record.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "project_id": {
+        "description": "Project identifier.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "type": {
+        "description": "Accounting master category/type.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      }
+    },
+    "observed_path_count": 22,
+    "sampled_documents": 500
+  },
+  "prfs": {
+    "database": "pyapp_projects",
+    "collection": "prfs",
+    "purpose": "Purchase requisitions and related procurement records.",
+    "aliases": [
+      "prf",
+      "purchase requisition",
+      "requisition",
+      "procurement",
+      "vendor",
+      "invoice",
+      "purchase"
+    ],
+    "candidate_key_paths": [
+      "requisition_no"
+    ],
+    "version_paths": [],
+    "versioning_warning": "requisition_no is useful for lookup but duplicates have been observed; never treat it as a unique key.",
+    "fields": {
+      "requisition_no": {
+        "description": "Requisition number; observed duplicates mean it is not a guaranteed unique identifier.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 500
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      }
+    },
+    "observed_path_count": 2494,
+    "sampled_documents": 500
+  },
+  "activity_plans": {
+    "database": "pyapp_projects",
+    "collection": "activity_plans",
+    "purpose": "Project activity plans, milestones, planned work and progress tracking.",
+    "aliases": [
+      "activity",
+      "work plan",
+      "milestone",
+      "progress",
+      "planned activity",
+      "implementation plan"
+    ],
+    "candidate_key_paths": [
+      "project_id"
+    ],
+    "version_paths": [
+      "doc_version",
+      "is_latest",
+      "is_active",
+      "superseded_at",
+      "superseded_by"
+    ],
+    "versioning_warning": "Multiple versions may exist. project_id alone is not a unique identity for a plan.",
+    "fields": {
+      "doc_version": {
+        "description": "Observed field; description requires confirmation.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "integer": 182
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "is_active": {
+        "description": "Observed field; description requires confirmation.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "boolean": 182
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "is_latest": {
+        "description": "Observed field; description requires confirmation.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "boolean": 182
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "project_id": {
+        "description": "Project identifier associated with the activity plan.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 182
+        },
+        "candidate_key_member": true,
+        "version_metadata": false
+      },
+      "superseded_at": {
+        "description": "Observed field; description requires confirmation.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "datetime": 132,
+          "null": 50
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      },
+      "superseded_by": {
+        "description": "Observed field; description requires confirmation.",
+        "observed_in_sample": true,
+        "sample_type_counts": {
+          "string": 132,
+          "null": 50
+        },
+        "candidate_key_member": false,
+        "version_metadata": true
+      }
+    },
+    "observed_path_count": 57,
+    "sampled_documents": 182
+  }
+}
